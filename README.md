@@ -1,36 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorshipCenter Marketing Website
 
-## Getting Started
+A modern, beautiful marketing website for WorshipCenter - a SaaS worship planning tool built for church worship leaders.
 
-First, run the development server:
+## 🎯 Overview
+
+This is the marketing website for WorshipCenter, located at `worshipcenter.app`. The main application lives at `app.worshipcenter.app`.
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Font**: Inter (via next/font)
+- **Deployment**: Static/SSG (no backend)
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd worshipcenter-web
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create environment file:
+   ```bash
+   cp .env.local.example .env.local
+   ```
+
+4. Update `.env.local` with your values:
+   ```
+   NEXT_PUBLIC_APP_URL=https://app.worshipcenter.app
+   NEXT_PUBLIC_CONTACT_EMAIL=hello@worshipcenter.app
+   ```
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build for production:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Start the production server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── layout.tsx         # Root layout with Inter font
+│   ├── page.tsx           # Homepage
+│   ├── pricing/
+│   │   └── page.tsx       # Pricing page
+│   ├── about/
+│   │   └── page.tsx       # About page
+│   └── globals.css        # Global styles
+├── components/
+│   ├── nav/
+│   │   └── Navbar.tsx     # Sticky navigation
+│   ├── footer/
+│   │   └── Footer.tsx     # Site footer
+│   ├── home/              # Homepage sections
+│   │   ├── Hero.tsx
+│   │   ├── PainPoints.tsx
+│   │   ├── Features.tsx
+│   │   ├── HowItWorks.tsx
+│   │   ├── RotationSection.tsx
+│   │   ├── Pricing.tsx
+│   │   └── ClosingCTA.tsx
+│   ├── pricing/           # Pricing page components
+│   │   ├── PricingCard.tsx
+│   │   └── FAQ.tsx
+│   ├── about/             # About page components
+│   │   ├── FounderStory.tsx
+│   │   ├── Values.tsx
+│   │   └── AboutCTA.tsx
+│   └── ui/                # Shared UI components
+│       ├── Badge.tsx
+│       ├── Button.tsx
+│       └── Card.tsx
+└── lib/
+    └── constants.ts       # App URLs, social links
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎨 Design System
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Colors
+
+| Name | Tailwind Class | Hex |
+|------|---------------|-----|
+| Primary | `brand-600` | `#0D9488` |
+| Primary Light | `brand-100` | `#CCFBF1` |
+| Text | `slate-900` | `#0F172A` |
+| Background | `white` / `slate-50` | `#FFFFFF` / `#F8FAFC` |
+
+### Typography
+
+- **Font**: Inter (variable weight)
+- **Headlines**: Bold (700)
+- **Body**: Regular (400)
+
+### Animations
+
+Using Framer Motion for:
+- Hero headline fade-up on load
+- Feature cards fade-in on scroll (staggered)
+- Pain point cards fade-in on scroll
+- Pricing card scale-up on hover
+- Nav background blur on scroll
+
+## 🚢 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+
+2. Import the project in Vercel:
+   - Go to [vercel.com](https://vercel.com)
+   - Click "Add New Project"
+   - Select your repository
+   - Configure environment variables
+   - Deploy
+
+3. Configure custom domain:
+   - Add `worshipcenter.app` in project settings
+   - Update DNS records as instructed
+
+### Environment Variables
+
+Set these in your Vercel project settings:
+
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_APP_URL` | URL of the main app (e.g., `https://app.worshipcenter.app`) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact email address |
+
+## 📱 Responsive Breakpoints
+
+- **Mobile**: < 768px (single column)
+- **Tablet**: 768px - 1024px (2-column grids)
+- **Desktop**: > 1024px (full layouts)
+
+## 🔍 SEO
+
+Metadata is configured in:
+- `src/app/layout.tsx` - Global metadata
+- Individual page files - Page-specific metadata
+
+## 📄 License
+
+Copyright © 2026 WorshipCenter. All rights reserved.
